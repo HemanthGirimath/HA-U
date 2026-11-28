@@ -1,26 +1,344 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ══════════════════════════════════════════════
+   HA&U Design Tokens
+   Source: HA&U Brand Guide / tokens.json
+   ══════════════════════════════════════════════ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* ── Colour palette ── */
+    --ink: #121211;
+    --ink-2: #1b1b19;
+    --paper: #ece8df;
+    --paper-2: #f6f3ec;
+    --card: #fffdf8;
+    --accent: #ff5a1f;
+    --mute: #57564f;
+    --mute-2: #a9a79f;
+
+    /* ── Borders ── */
+    --line: rgba(18, 18, 17, 0.12);
+    --line-dark: rgba(236, 232, 223, 0.15);
+    --field-line: rgba(236, 232, 223, 0.3);
+    --accent-wash: rgba(255, 90, 31, 0.2);
+
+    /* ── Shadows ── */
+    --shadow-nav: 0 8px 30px rgba(18, 18, 17, 0.08);
+    --shadow-card: 0 24px 50px rgba(18, 18, 17, 0.18),
+      0 4px 10px rgba(18, 18, 17, 0.1);
+
+    /* ── Spacing (Tailwind 4px scale) ── */
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-14: 56px;
+    --space-20: 80px;
+    --space-28: 112px;
+    --space-44: 176px;
+
+    /* ── Radius ── */
+    --radius-sm: 6px;
+    --radius-card: 24px;
+    --radius-section: 40px;
+    --radius-pill: 9999px;
+    --radius-round: 50%;
+
+    /* ── Layout ── */
+    --container: 1380px;
+    --measure: 560px;
+    --touch-target: 44px;
+
+    /* ── Font stacks ── */
+    --font-display: "Archivo", system-ui, sans-serif;
+    --font-sans: "Archivo", system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* ── Easings ── */
+    --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+    --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  /* ── Base body ── */
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    background-color: var(--accent);
+    color: var(--ink);
+  }
+
+  /* ── Smooth scroll & Theme Scrollbar ── */
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--ink);
+  }
+
+  /* WebKit & Chromium custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ink);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--ink);
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff7742;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ══════════════════════════════════════════════
+   Tailwind v4 Theme Configuration
+   ══════════════════════════════════════════════ */
+
+@theme {
+  /* ── Colours ── */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-mute: var(--mute);
+  --color-mute-2: var(--mute-2);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+  --color-field-line: var(--field-line);
+  --color-accent-wash: var(--accent-wash);
+
+  /* ── Font families ── */
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ── Border radius ── */
+  --radius-sm: var(--radius-sm);
+  --radius-card: var(--radius-card);
+  --radius-section: var(--radius-section);
+  --radius-pill: var(--radius-pill);
+  --radius-round: var(--radius-round);
+
+  /* ── Box shadows ── */
+  --shadow-nav: var(--shadow-nav);
+  --shadow-card: var(--shadow-card);
+
+  /* ── Transition timing ── */
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
 }
+
+/* ══════════════════════════════════════════════
+   Typography Scale (from tokens.json)
+   Each class is a complete type preset.
+   ══════════════════════════════════════════════ */
+
+@layer utilities {
+  /* ── Width axis ── */
+  .font-wide {
+    font-variation-settings: "wdth" 125;
+  }
+  .font-semiwide {
+    font-variation-settings: "wdth" 112;
+  }
+  .font-normal-width {
+    font-variation-settings: "wdth" 100;
+  }
+
+  /* ── Display: Wordmark ── */
+  .text-wordmark {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-size: clamp(120px, 27vw, 440px);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    font-variation-settings: "wdth" 75;
+  }
+
+  /* ── Display: XL ── */
+  .text-display-xl {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 112px);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    font-variation-settings: "wdth" 125;
+  }
+
+  /* ── Display: L ── */
+  .text-display-l {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(44px, 6.2vw, 100px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variation-settings: "wdth" 125;
+  }
+
+  /* ── Statement ── */
+  .text-statement {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(32px, 4.8vw, 74px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-variation-settings: "wdth" 112;
+  }
+
+  /* ── Title: L ── */
+  .text-title-l {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variation-settings: "wdth" 125;
+  }
+
+  /* ── Title: M ── */
+  .text-title-m {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(24px, 2.5vw, 32px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-variation-settings: "wdth" 125;
+  }
+
+  /* ── Serif accent (1-3 words inside headline) ── */
+  .text-serif-accent {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.06em;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Serif inline (emphasis inside body text) ── */
+  .text-serif-inline {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.15em;
+    line-height: 1.25;
+  }
+
+  /* ── Lede ── */
+  .text-lede {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  /* ── Body: L ── */
+  .text-body-l {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  /* ── Body ── */
+  .text-body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  /* ── Body: S ── */
+  .text-body-s {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  /* ── Button text ── */
+  .text-button {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  /* ── Label ── */
+  .text-label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── Label: S ── */
+  .text-label-s {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── Marquee ticker animation ── */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation-play-state: paused;
+    }
+  }
+}
+
