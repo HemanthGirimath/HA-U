@@ -66,10 +66,10 @@ export function Footer() {
               <ul className="space-y-3">
                 <li>
                   <a
-                    href="mailto:hello@hau.studio"
+                    href="mailto:hello@handyou.in"
                     className="text-sm text-paper transition-colors hover:text-accent"
                   >
-                    hello@hau.studio
+                    hello@handyou.in
                   </a>
                 </li>
                 <li>
