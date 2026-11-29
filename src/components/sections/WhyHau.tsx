@@ -61,13 +61,13 @@ export function WhyHau() {
           {whyCards.map((card, i) => (
             <motion.div
               key={card.title}
-              className="group rounded-card border border-line bg-paper-2 p-6 transition-colors hover:bg-card"
+              className="group rounded-card border border-line bg-paper-2 p-6 transition-all hover:bg-card active:scale-[0.98]"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{
                 duration: 0.6,
-                delay: i * 0.1,
+                delay: i * 0.08,
                 ease: easings.outSoft,
               }}
             >

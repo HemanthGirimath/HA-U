@@ -14,7 +14,7 @@ const marqueeItems = [
 export function Marquee() {
   return (
     <section
-      className="overflow-hidden border-y border-line-dark bg-ink py-8 md:py-11"
+      className="group overflow-hidden border-y border-line-dark bg-ink py-8 md:py-11"
       aria-label="Services ticker banner"
     >
       <div className="flex w-max select-none">
@@ -22,7 +22,7 @@ export function Marquee() {
         {[0, 1].map((copyIndex) => (
           <div
             key={copyIndex}
-            className="flex shrink-0 items-center gap-10 pr-10 animate-marquee hover:[animation-play-state:paused] md:gap-16 md:pr-16"
+            className="flex shrink-0 items-center gap-10 pr-10 animate-marquee group-hover:[animation-play-state:paused] md:gap-16 md:pr-16"
             aria-hidden={copyIndex === 1}
           >
             {marqueeItems.map((item) => (

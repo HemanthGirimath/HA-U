@@ -112,7 +112,22 @@ function InteractiveWordmark() {
       mouseY = e.clientY;
     };
 
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+      }
+    };
+
+    const onTouchEnd = () => {
+      mouseX = -1000;
+      mouseY = -1000;
+    };
+
     window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchstart", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
 
     const update = () => {
       // Update H, A, U
@@ -174,6 +189,9 @@ function InteractiveWordmark() {
 
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchstart", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       cancelAnimationFrame(animId);
     };
   }, []);
@@ -182,7 +200,7 @@ function InteractiveWordmark() {
     <h1
       className="inline-flex items-baseline justify-center font-display tracking-[-0.05em] text-ink select-none"
       style={{
-        fontSize: "clamp(120px, 24vw, 360px)",
+        fontSize: "clamp(72px, 22vw, 360px)",
         lineHeight: 0.8,
       }}
       aria-label="HA and U"

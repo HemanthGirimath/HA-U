@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 // Self-hosted fonts via @fontsource
 import "@fontsource-variable/archivo/wdth.css";
@@ -8,7 +8,14 @@ import "@fontsource/ibm-plex-mono/500.css";
 
 import "./globals.css";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://handyou.in"),
   title: "HA&U — Brands, websites, content and marketing from Bengaluru",
   description:
     "HA&U is a creative agency in Bengaluru. Logo and branding, websites, UI/UX, content, social media and digital marketing, done by a small team that makes the work and then hands it over.",
@@ -23,10 +30,15 @@ export const metadata: Metadata = {
     "social media",
     "digital marketing",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "HA&U — Brands, websites, content and marketing from Bengaluru",
     description:
       "A small team that makes the work and then hands it over. Logo and branding, websites, UI/UX, content, social media and digital marketing.",
+    url: "https://handyou.in",
+    siteName: "HA&U",
     type: "website",
     locale: "en_IN",
   },

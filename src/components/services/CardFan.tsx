@@ -22,18 +22,8 @@ export function CardFan({ scrollProgress }: CardFanProps) {
 
   return (
     <div className="relative flex h-[460px] w-full items-center justify-center">
-      {/* Mobile: Horizontal scrollable deck */}
-      <div className="flex w-full gap-4 overflow-x-auto px-5 pb-6 snap-x snap-mandatory scrollbar-hide md:hidden">
-        {services.map((service) => (
-          <div key={service.number} className="snap-center">
-            <ServiceCard service={service} />
-          </div>
-        ))}
-      </div>
-
       {/* Desktop: Pinned scroll-driven card deal */}
-      <div className="relative hidden h-[460px] w-full items-center justify-center md:flex">
-        {services.map((service, i) => {
+      {services.map((service, i) => {
           const totalCards = services.length;
           const centerIndex = (totalCards - 1) / 2; // 2.5
           const offset = i - centerIndex; // -2.5, -1.5, -0.5, 0.5, 1.5, 2.5
@@ -62,7 +52,6 @@ export function CardFan({ scrollProgress }: CardFanProps) {
             />
           );
         })}
-      </div>
     </div>
   );
 }

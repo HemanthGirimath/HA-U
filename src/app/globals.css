@@ -120,6 +120,27 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  /* ── Touch / Pointer device overrides ── */
+  @media (hover: none) and (pointer: coarse) {
+    /* Hide custom scrollbar on touch devices */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    html {
+      scrollbar-width: none;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+  }
+
+  /* ── Safe area insets for iPhone notch / home bar ── */
+  @supports (padding: env(safe-area-inset-bottom)) {
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
 }
 
 /* ══════════════════════════════════════════════

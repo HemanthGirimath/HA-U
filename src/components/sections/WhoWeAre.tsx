@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { cn } from "@/lib/utils";
 
 const statementWords = [
@@ -34,10 +35,11 @@ const statementWords = [
 
 export function WhoWeAre() {
   const sectionRef = useRef<HTMLElement>(null);
+  const isMobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 0.75", "end 0.55"],
+    offset: isMobile ? ["start 0.90", "end 0.60"] : ["start 0.75", "end 0.55"],
   });
 
   return (
