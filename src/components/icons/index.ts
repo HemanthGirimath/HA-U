@@ -1,0 +1,1 @@
+export { LogoSeal } from "./LogoSeal";

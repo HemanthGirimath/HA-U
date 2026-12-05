@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/Container";
-import { Logo } from "@/components/ui/Logo";
+import { LogoSeal } from "@/components/icons";
 
 export function Footer() {
   return (
@@ -29,9 +29,12 @@ export function Footer() {
 
         {/* Middle Info Grid */}
         <div className="flex flex-col gap-12 border-t border-line-dark pt-12 md:flex-row md:items-start md:justify-between md:pt-16">
-          {/* Left: Logo + tagline */}
+          {/* Left: Seal Logo + tagline */}
           <div className="max-w-sm">
-            <Logo variant="reversed" className="mb-6 text-3xl" />
+            <LogoSeal
+              variant="dark"
+              className="mb-5 h-16 w-16 md:h-20 md:w-20"
+            />
             <p className="text-base leading-relaxed text-mute-2">
               We make it, then we hand it to you. Brands, websites, content and
               marketing from Bengaluru.

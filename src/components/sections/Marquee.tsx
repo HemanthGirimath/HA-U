@@ -1,5 +1,7 @@
 "use client";
 
+import { LogoSeal } from "@/components/icons";
+
 const marqueeItems = [
   "BRANDING",
   "WEBSITES",
@@ -30,7 +32,11 @@ export function Marquee() {
                 <span className="font-display text-3xl font-black uppercase tracking-[-0.03em] text-paper md:text-5xl lg:text-6xl whitespace-nowrap">
                   {item}
                 </span>
-                <span className="h-3 w-3 shrink-0 rounded-full bg-accent md:h-4 md:w-4" />
+                <LogoSeal
+                  variant="dark"
+                  className="h-8 w-8 shrink-0 md:h-11 md:w-11"
+                  aria-hidden="true"
+                />
               </div>
             ))}
           </div>

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/ui/Logo";
+import { LogoSeal } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 
 export function Navbar() {
@@ -63,8 +64,17 @@ export function Navbar() {
         transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
       >
         <nav className="flex items-center justify-between rounded-full border border-line bg-paper-2/[0.94] px-4 py-2 shadow-nav backdrop-blur-md md:px-6 md:py-2.5">
-          {/* Left: Brand Logo */}
-          <a href="#" className="flex items-center" aria-label="HA&U Home">
+          {/* Left: Brand Seal + Wordmark */}
+          <a
+            href="#"
+            className="flex items-center gap-2.5"
+            aria-label="HA&U Home"
+          >
+            <LogoSeal
+              variant="light"
+              className="h-8 w-8 md:h-9 md:w-9"
+              aria-hidden="true"
+            />
             <Logo className="text-2xl md:text-3xl" />
           </a>
 
