@@ -18,7 +18,14 @@ const serviceChips = [
 ];
 
 export function GetAQuote() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const toggleService = (service: string) => {
@@ -31,8 +38,38 @@ export function GetAQuote() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Placeholder: wire to API route later
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    setError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          services: selectedServices,
+          message,
+          website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+
+      if (!response.ok) {
+        setError(data.error || "Something went wrong. Please try again.");
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -89,7 +126,8 @@ export function GetAQuote() {
                 </div>
                 <h3 className="text-title-m text-paper">Handed over.</h3>
                 <p className="mt-2 text-sm md:text-body-l text-mute-2">
-                  We&apos;ll get back to you within a working day.
+                  Check your inbox for a confirmation email. We&apos;ll get back
+                  to you within a working day.
                 </p>
               </div>
             ) : (
@@ -98,6 +136,18 @@ export function GetAQuote() {
                 className="rounded-card bg-ink-2 p-6 md:p-8 shadow-card"
               >
                 <div className="space-y-4 md:space-y-4.5">
+                  {/* Honeypot field for spam protection */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
                   {/* Name */}
                   <div>
                     <label className="mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-mute-2">
@@ -105,7 +155,10 @@ export function GetAQuote() {
                     </label>
                     <input
                       type="text"
+                      name="name"
                       required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
                       style={{ fontSize: "16px" }}
                       className="w-full border-b border-field-line bg-transparent pb-2 text-base text-paper outline-none transition-colors focus:border-accent"
                       placeholder="Your name"
@@ -119,7 +172,10 @@ export function GetAQuote() {
                     </label>
                     <input
                       type="email"
+                      name="email"
                       required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       style={{ fontSize: "16px" }}
                       className="w-full border-b border-field-line bg-transparent pb-2 text-base text-paper outline-none transition-colors focus:border-accent"
                       placeholder="you@company.com"
@@ -133,6 +189,9 @@ export function GetAQuote() {
                     </label>
                     <input
                       type="text"
+                      name="company"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
                       style={{ fontSize: "16px" }}
                       className="w-full border-b border-field-line bg-transparent pb-2 text-base text-paper outline-none transition-colors focus:border-accent"
                       placeholder="Your company"
@@ -172,7 +231,10 @@ export function GetAQuote() {
                       Tell us more
                     </label>
                     <textarea
+                      name="message"
                       rows={2}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
                       style={{ fontSize: "16px" }}
                       className="w-full resize-none border-b border-field-line bg-transparent pb-2 text-base text-paper outline-none transition-colors focus:border-accent"
                       placeholder="What are you working on?"
@@ -180,9 +242,21 @@ export function GetAQuote() {
                   </div>
                 </div>
 
+                {error && (
+                  <p role="alert" className="mt-4 text-sm text-red-400">
+                    {error}
+                  </p>
+                )}
+
                 <div className="mt-6 md:mt-7">
-                  <Button variant="light" withArrow type="submit">
-                    Send it over
+                  <Button
+                    variant="light"
+                    withArrow
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={isSubmitting ? "opacity-60 pointer-events-none" : undefined}
+                  >
+                    {isSubmitting ? "Sending..." : "Send it over"}
                   </Button>
                 </div>
               </form>

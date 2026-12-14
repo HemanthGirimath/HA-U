@@ -75,7 +75,6 @@ export function Navbar() {
               className="h-8 w-8 md:h-9 md:w-9"
               aria-hidden="true"
             />
-            <Logo className="text-2xl md:text-3xl" />
           </a>
 
           {/* Center: Monospace Nav Links (Desktop) */}
@@ -131,48 +130,48 @@ export function Navbar() {
           </button>
         </nav>
 
-      {/* Mobile dropdown drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="mt-2 rounded-3xl border border-line bg-paper-2/95 p-5 shadow-nav backdrop-blur-md md:hidden"
-          >
-            <div className="flex flex-col space-y-4">
-              <a
-                href="#how-we-work"
-                onClick={() => setMobileOpen(false)}
-                className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-mute hover:text-ink"
-              >
-                HOW WE WORK
-              </a>
-              <a
-                href="#why-hau"
-                onClick={() => setMobileOpen(false)}
-                className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-mute hover:text-ink"
-              >
-                WHY US
-              </a>
-              <div className="flex flex-col gap-2 pt-3 border-t border-line">
-                <a href="#services" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full justify-center text-xs">
-                    See what we do
-                  </Button>
+        {/* Mobile dropdown drawer */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="mt-2 rounded-3xl border border-line bg-paper-2/95 p-5 shadow-nav backdrop-blur-md md:hidden"
+            >
+              <div className="flex flex-col space-y-4">
+                <a
+                  href="#how-we-work"
+                  onClick={() => setMobileOpen(false)}
+                  className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-mute hover:text-ink"
+                >
+                  HOW WE WORK
                 </a>
-                <a href="#get-a-quote" onClick={() => setMobileOpen(false)}>
-                  <Button variant="solid" withArrow className="w-full justify-center text-xs">
-                    Get a quote
-                  </Button>
+                <a
+                  href="#why-hau"
+                  onClick={() => setMobileOpen(false)}
+                  className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-mute hover:text-ink"
+                >
+                  WHY US
                 </a>
+                <div className="flex flex-col gap-2 pt-3 border-t border-line">
+                  <a href="#services" onClick={() => setMobileOpen(false)}>
+                    <Button variant="outline" className="w-full justify-center text-xs">
+                      See what we do
+                    </Button>
+                  </a>
+                  <a href="#get-a-quote" onClick={() => setMobileOpen(false)}>
+                    <Button variant="solid" withArrow className="w-full justify-center text-xs">
+                      Get a quote
+                    </Button>
+                  </a>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.header>
     </>
   );
 }
