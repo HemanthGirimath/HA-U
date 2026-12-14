@@ -264,8 +264,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const fromEmail = process.env.RESEND_FROM_EMAIL || "Hand & You <hello@handyou.in>";
-  const notifyEmail = process.env.QUOTE_NOTIFY_EMAIL || "hello@handyou.in";
+  const rawFromEmail = process.env.RESEND_FROM_EMAIL || "Hand & You <hello@handyou.in>";
+  const rawNotifyEmail = process.env.QUOTE_NOTIFY_EMAIL || "hello@handyou.in";
+  const fromEmail = rawFromEmail.trim().replace(/^["']|["']$/g, "");
+  const notifyEmail = rawNotifyEmail.trim().replace(/^["']|["']$/g, "");
   const submittedAt = new Date().toISOString();
 
   const resend = new Resend(resendApiKey);
