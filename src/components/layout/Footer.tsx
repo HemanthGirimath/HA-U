@@ -1,6 +1,25 @@
 import { Container } from "@/components/ui/Container";
 import { LogoSeal } from "@/components/icons";
 
+const socialLinks = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/handyouofficial",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1A4phj3xCD/",
+  },
+  {
+    label: "X",
+    href: "https://x.com/HandYouOfficial",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/handyou/",
+  },
+];
+
 export function Footer() {
   return (
     <footer className="bg-ink pt-16 pb-12 md:pt-20 md:pb-16" data-theme="dark">
@@ -42,7 +61,7 @@ export function Footer() {
           </div>
 
           {/* Right: Links */}
-          <div className="flex gap-16">
+          <div className="flex flex-wrap gap-12 sm:gap-16">
             <div>
               <h4 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.06em] text-mute-2">
                 NAVIGATE
@@ -60,6 +79,25 @@ export function Footer() {
                     </li>
                   )
                 )}
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.06em] text-mute-2">
+                SOCIAL
+              </h4>
+              <ul className="space-y-3">
+                {socialLinks.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-paper transition-colors hover:text-accent"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>

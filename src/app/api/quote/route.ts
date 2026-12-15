@@ -187,6 +187,17 @@ function buildConfirmationHtml(name: string, services: string[], company: string
                         </a>
                       </td>
                     </tr>
+                    <tr>
+                      <td colspan="2" style="padding-top:12px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.04em;color:#57564f;">
+                        <a href="https://www.instagram.com/handyouofficial" style="color:#57564f;text-decoration:none;">Instagram</a>
+                        &nbsp;&bull;&nbsp;
+                        <a href="https://www.facebook.com/share/1A4phj3xCD/" style="color:#57564f;text-decoration:none;">Facebook</a>
+                        &nbsp;&bull;&nbsp;
+                        <a href="https://x.com/HandYouOfficial" style="color:#57564f;text-decoration:none;">X</a>
+                        &nbsp;&bull;&nbsp;
+                        <a href="https://www.linkedin.com/company/handyou/" style="color:#57564f;text-decoration:none;">LinkedIn</a>
+                      </td>
+                    </tr>
                   </table>
                 </td>
               </tr>
